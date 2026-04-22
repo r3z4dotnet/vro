@@ -1,8 +1,10 @@
 [
   {
     "name": "html page",
-    "folder": "0",
     "git": "https://github.com/RezThePerson/test-empty.git",
-    "last_pulled": ""
+    "currentGitSHA": "95c836fc05c280d422157fec85429d1c58aba61d",
+    "BuildCommand": "",
+    "BuildOutput": "build",
+    "port": ""
   }
 ]

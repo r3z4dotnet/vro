@@ -1,29 +1,17 @@
 package deploy
 
 import (
-	"encoding/json"
 	"fmt"
-	"os"
+	"net/http"
 )
 
-func Deploy() {
-	file, err := os.ReadFile(".vrote_files/projects.json")
-	if err != nil {
-		panic(err)
-	}
+func deploy(index int, project project) {
+	projectPath := fmt.Sprintf(".vrote_files/projects/%d/%s", index, project.BuildOutput)
+	deploymentAddress := fmt.Sprintf(":%d", project.Port)
 
-	type project struct {
-		Name       string `json:"name"`
-		Folder     string `json:"folder"`
-		Git        string `json:"git"`
-		LastPulled string `json:"last_pulled"`
-	}
+	fileServer := http.FileServer(http.Dir(projectPath))
+	mux := http.NewServeMux()
+	mux.Handle("/", fileServer)
 
-	var projects []project
-	err = json.Unmarshal(file, &projects)
-	if err != nil {
-		panic(err)
-	}
-
-	fmt.Println(projects)
+	http.ListenAndServe(deploymentAddress, mux)
 }

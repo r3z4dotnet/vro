@@ -9,5 +9,5 @@ import (
 func main() {
 	fmt.Println("\n乁( •_•)ㄏ Hi there… I’m thankfully not a figment of your imagination, I’m real and working!")
 
-	deploy.Deploy()
+	deploy.DeployQueue()
 }
