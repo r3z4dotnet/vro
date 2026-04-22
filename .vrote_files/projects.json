@@ -1,7 +1,8 @@
-{
-  "projects": [
-    {
-      "name": ""
-    }
-  ]
-}
+[
+  {
+    "name": "html page",
+    "folder": "0",
+    "git": "https://github.com/RezThePerson/test-empty.git",
+    "last_pulled": ""
+  }
+]
