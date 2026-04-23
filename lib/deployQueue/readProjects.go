@@ -1,18 +1,13 @@
-package deploy
+package deployQueue
 
 import (
+	"tangled.org/sillyrez.tngl.sh/vrote/lib/types"
+
 	"encoding/json"
 	"os"
 )
 
-type project struct {
-	Name       string `json:"name"`
-	Folder     string `json:"folder"`
-	Git        string `json:"git"`
-	LastPulled string `json:"last_pulled"`
-}
-
-var projects []project
+var projects []types.ProjectType
 
 func readProjects() {
 	file, err := os.ReadFile(".vrote_files/projects.json")

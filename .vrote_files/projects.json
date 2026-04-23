@@ -3,8 +3,14 @@
     "name": "html page",
     "git": "https://github.com/RezThePerson/test-empty.git",
     "currentGitSHA": "95c836fc05c280d422157fec85429d1c58aba61d",
-    "BuildCommand": "",
-    "BuildOutput": "build",
-    "port": ""
+    "installCommand": "",
+    "buildCommand": "",
+
+    "staticDeployment": true,
+
+    "buildOutputFolder": "build",
+    "port": 5012,
+
+    "deployCommand": ""
   }
 ]

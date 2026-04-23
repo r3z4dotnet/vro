@@ -1,17 +1,10 @@
 package deploy
 
 import (
-	"fmt"
-	"net/http"
+	"tangled.org/sillyrez.tngl.sh/vrote/lib/types"
 )
 
-func deploy(index int, project project) {
-	projectPath := fmt.Sprintf(".vrote_files/projects/%d/%s", index, project.BuildOutput)
-	deploymentAddress := fmt.Sprintf(":%d", project.Port)
+func Deploy(index int, project types.ProjectType, resetCache bool) {
 
-	fileServer := http.FileServer(http.Dir(projectPath))
-	mux := http.NewServeMux()
-	mux.Handle("/", fileServer)
-
-	http.ListenAndServe(deploymentAddress, mux)
+	serve(index, project.BuildOutputFolder, project.Port)
 }
