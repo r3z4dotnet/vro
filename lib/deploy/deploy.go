@@ -4,7 +4,7 @@ import (
 	"tangled.org/sillyrez.tngl.sh/vrote/lib/types"
 )
 
-func Deploy(index int, project types.ProjectType, resetCache bool) {
+func Deploy(index int, project types.ProjectsStruct, resetCache bool) {
 
-	serve(index, project.BuildOutputFolder, project.Port)
+	staticServe(index, project.BuildOutputFolder, project.Port)
 }

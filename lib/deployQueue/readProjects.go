@@ -7,7 +7,7 @@ import (
 	"os"
 )
 
-var projects []types.ProjectType
+var projects []types.ProjectsStruct
 
 func readProjects() {
 	file, err := os.ReadFile(".vrote_files/projects.json")

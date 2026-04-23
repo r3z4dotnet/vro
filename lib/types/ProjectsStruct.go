@@ -1,6 +1,6 @@
 package types
 
-type ProjectType struct {
+type ProjectsStruct struct {
 	Name              string `json:"name"`
 	Git               string `json:"git"`
 	CurrentGitSHA     string `json:"currentGitSHA"`
