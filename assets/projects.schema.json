@@ -5,6 +5,14 @@
   "type": "object",
   "required": ["projects"],
   "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional reference to the JSON schema file for editor support.",
+      "examples": [
+        "assets/projects.schema.json",
+        "http://tangled.org/sillyrez.tngl.sh/vrote/raw/main/assets/projects.schema.json"
+      ]
+    },
     "projects": {
       "type": "array",
       "description": "List of project deployment configurations.",
@@ -17,7 +25,7 @@
             "type": "string",
             "minLength": 1,
             "description": "Project name used for identification.",
-            "examples": ["html page", "my-api", "nextjs-site"]
+            "examples": ["html page", "my api", "nextjs site", "backend"]
           },
           "gitSource": {
             "type": "string",
@@ -25,7 +33,7 @@
             "description": "Git repository URL containing the project.",
             "examples": [
               "https://github.com/user/repo.git",
-              "https://github.com/RezThePerson/test-empty.git"
+              "git@github.com:user/repo.git"
             ]
           },
           "installCommand": {
@@ -44,12 +52,7 @@
             "type": "string",
             "description": "Command to build the project. Optional for static deployments.",
             "default": "",
-            "examples": [
-              "",
-              "npm run build",
-              "pnpm build",
-              "yarn build"
-            ]
+            "examples": ["", "npm run build", "pnpm build", "yarn build"]
           },
           "staticDeployment": {
             "type": "boolean",
@@ -81,12 +84,7 @@
             "type": "string",
             "description": "Regex to match commit messages or triggers for auto deployment. Use empty string \"\" to disable auto deploy. Use \".*\" to always deploy.",
             "default": "",
-            "examples": [
-              "",
-              ".*",
-              "^feat:.*",
-              "^deploy$"
-            ]
+            "examples": ["", ".*", "^feat:.*", "^deploy$"]
           }
         },
         "allOf": [

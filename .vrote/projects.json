@@ -1,8 +1,8 @@
 {
-  "$schema": "../assets/projects.schema.json",
+  "$schema": "http://tangled.org/sillyrez.tngl.sh/vrote/raw/main/assets/projects.schema.json",
   "projects": [
     {
-      "name": "html page",
+      "name": "",
       "gitSource": "https://github.com/RezThePerson/test-empty.git",
       "staticDeployment": true,
       "buildOutputFolder": "build",
