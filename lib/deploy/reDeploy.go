@@ -10,7 +10,7 @@ import (
 
 func ReDeploy(folder int, project types.ProjectsStruct) {
 
-	if project.AutoDeployRegex == `(?!)` {
+	if project.AutoDeployRegex == `(?!)` || project.AutoDeployRegex == `` {
 		return
 	}
 

@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Vrote Project Configuration",
+  "description": "Schema for ~/.vrote/projects.json. Vrote is a minimal Coolify-like tool focused only on deploying and auto-redeploying projects. All deployments are configured through this file.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "description": "A single project deployment definition used by Vrote.",
+    "required": ["name", "gitSource", "staticDeployment"],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Project name used for identification.",
+        "examples": ["html page", "my-api", "nextjs-site"]
+      },
+      "gitSource": {
+        "type": "string",
+        "format": "uri",
+        "description": "Git repository URL containing the project.",
+        "examples": [
+          "https://github.com/user/repo.git",
+          "git@github.com:user/repo.git"
+        ]
+      },
+      "installCommand": {
+        "type": "string",
+        "description": "Command to install dependencies. Can be empty for simple/static setups.",
+        "default": "",
+        "examples": [
+          "",
+          "npm install",
+          "pnpm install",
+          "yarn install",
+          "pip install -r requirements.txt"
+        ]
+      },
+      "buildCommand": {
+        "type": "string",
+        "description": "Command to build the project. Optional for static deployments.",
+        "default": "",
+        "examples": [
+          "",
+          "npm run build",
+          "pnpm build",
+          "yarn build"
+        ]
+      },
+      "staticDeployment": {
+        "type": "boolean",
+        "description": "If true, deploys as a static project. This includes plain HTML/CSS/JS or frameworks using static adapters (e.g., Next.js static export, SvelteKit adapter-static)."
+      },
+      "buildOutputFolder": {
+        "type": "string",
+        "description": "Directory containing the final static build output. Required when staticDeployment is true.",
+        "examples": ["dist", "build", "out"]
+      },
+      "port": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 65535,
+        "description": "Port used to serve the project. Required for static deployments.",
+        "examples": [3000, 4173, 8080]
+      },
+      "deployCommand": {
+        "type": "string",
+        "description": "Command to start the app for non-static deployments (e.g., backend/server apps). Required when staticDeployment is false.",
+        "examples": [
+          "npm start",
+          "node server.js",
+          "pnpm start",
+          "python app.py"
+        ]
+      },
+      "autoDeployRegex": {
+        "type": "string",
+        "description": "Regex to match commit messages or triggers for auto deployment. Use empty string \"\" to disable auto deploy. Use \".*\" to always deploy.",
+        "default": "",
+        "examples": [
+          "",
+          ".*",
+          "^feat:.*",
+          "^deploy$"
+        ]
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "staticDeployment": { "const": true }
+          }
+        },
+        "then": {
+          "required": ["buildOutputFolder", "port"],
+          "description": "Static deployments must define buildOutputFolder and port."
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "staticDeployment": { "const": false }
+          }
+        },
+        "then": {
+          "required": ["deployCommand"],
+          "description": "Non-static deployments must define deployCommand."
+        }
+      }
+    ],
+    "additionalProperties": false
+  }
+}
