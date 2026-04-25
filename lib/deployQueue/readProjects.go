@@ -10,7 +10,7 @@ import (
 var projects []types.ProjectsStruct
 
 func readProjects() {
-	file, err := os.ReadFile(".vrote_files/projects.json")
+	file, err := os.ReadFile("~/.vrote/projects.json")
 	if err != nil {
 		panic(err)
 	}

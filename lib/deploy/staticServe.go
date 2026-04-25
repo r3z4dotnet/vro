@@ -6,7 +6,7 @@ import (
 )
 
 func staticServe(folder int, buildOutputFolder string, port int) {
-	projectPath := fmt.Sprintf(".vrote_files/projects/%d/%s", folder, buildOutputFolder)
+	projectPath := fmt.Sprintf("~/.vrote/projects/%d/%s", folder, buildOutputFolder)
 	deploymentAddress := fmt.Sprintf(":%d", port)
 
 	fileServer := http.FileServer(http.Dir(projectPath))

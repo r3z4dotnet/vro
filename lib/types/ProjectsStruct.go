@@ -2,10 +2,12 @@ package types
 
 type ProjectsStruct struct {
 	Name              string `json:"name"`
-	Git               string `json:"git"`
-	CurrentGitSHA     string `json:"currentGitSHA"`
+	GitSource         string `json:"gitSource"`
 	InstallCommand    string `json:"installCommand"`
 	BuildCommand      string `json:"buildCommand"`
+	StaticDeployment  bool   `json:"staticDeployment"`
 	BuildOutputFolder string `json:"buildOutputFolder"`
 	Port              int    `json:"port"`
+	DeployCommand     string `json:"deployCommand"`
+	AutoDeployRegex   string `json:"autoDeployRegex"`
 }

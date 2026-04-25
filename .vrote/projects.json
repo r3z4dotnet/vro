@@ -10,6 +10,8 @@
     "buildOutputFolder": "build",
     "port": 5012,
 
-    "deployCommand": ""
+    "deployCommand": "",
+
+    "autoDeployRegex": "*"
   }
 ]

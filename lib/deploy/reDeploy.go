@@ -1,0 +1,42 @@
+package deploy
+
+import (
+	"fmt"
+	"regexp"
+
+	"tangled.org/sillyrez.tngl.sh/vrote/lib/types"
+	"tangled.org/sillyrez.tngl.sh/vrote/lib/utils"
+)
+
+func ReDeploy(folder int, project types.ProjectsStruct) {
+
+	if project.AutoDeployRegex == `(?!)` {
+		return
+	}
+
+	utils.RunCommand(
+		fmt.Sprintf("~/.vrote/projects/%d", folder),
+		"git fetch",
+	)
+
+	upToDate, _ := utils.RunCommand(
+		fmt.Sprintf("~/.vrote/projects/%d", folder),
+		"git rev-list --count HEAD..@{u}",
+	)
+
+	if upToDate != "0" {
+		commitMessage, _ := utils.RunCommand(
+			fmt.Sprintf("~/.vrote/projects/%d", folder),
+			"git log -1 --pretty=%B @{u}",
+		)
+
+		matched, err := regexp.MatchString(project.AutoDeployRegex, commitMessage)
+		if err != nil {
+			panic(err)
+		}
+
+		if matched {
+			go Deploy(folder, project)
+		}
+	}
+}

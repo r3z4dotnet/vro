@@ -1,14 +1,23 @@
 package deployQueue
 
 import (
+	"time"
+
 	"tangled.org/sillyrez.tngl.sh/vrote/lib/deploy"
 )
 
 func DeployQueue() {
 	readProjects()
 
-	for index, project := range projects {
-		deploy.Deploy(index, project, false)
+	for folder, project := range projects {
+		go deploy.Deploy(folder, project)
 	}
 
+	ticker := time.NewTicker(30 * time.Second)
+	defer ticker.Stop()
+	for range ticker.C {
+		for folder, project := range projects {
+			go deploy.ReDeploy(folder, project)
+		}
+	}
 }
