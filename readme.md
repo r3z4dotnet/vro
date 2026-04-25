@@ -62,7 +62,7 @@ Also ensure all required tools (like npm, Python, etc.) are installed.
 
 Check out the [Config Examples](#config-examples) and either choose one or create your own.
 
-If you have no idea what you’re doing, ask an AI to generate a deployment config using the schema `assets/projects.schema.json` (paste the schema into your prompt).
+If you have no idea what you’re doing, ask an AI to generate a deployment config using the [configuration schema](`assets/projects.schema.json`) (paste the schema into your prompt).
 
 Paste your config into:
 
