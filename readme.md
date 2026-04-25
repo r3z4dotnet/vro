@@ -1,10 +1,10 @@
 # Vrote v1
 
-[Where Vrote outshines](#where-vrote-outshines) [Where Vrote lacks](#where-vrote-lacks) [Setting up Vrote](#setting-up-vrote) [Config Examples](#config-examples)
+[Where Vrote outshines](#where-vrote-outshines) • [Where Vrote lacks](#where-vrote-lacks) • [Setting up Vrote](#setting-up-vrote) • [Config Examples](#config-examples)
 
 _A much simpler, easy-to-use, and minimal project deployment tool._
 
-Most deployment tools are too complicated and an overkill for the average ~~b2b ai saas vibecoded app~~ developer’s projects. Vrote aims to solve this.
+Most deployment tools are too complicated and overkill for the average ~~b2b ai saas vibecoded app~~ developer’s projects. Vrote aims to fix that.
 
 ---
 
@@ -12,7 +12,7 @@ Most deployment tools are too complicated and an overkill for the average ~~b2b 
 
 This tool is intentionally **not secure**. It does not perform any sandboxing on deployments.
 
-Don’t worry. As long as the projects you deploy have no way to expose shell access, you’ll be fine. (So please don’t do that.)
+Don’t worry—if your projects don’t expose shell access, you’ll be fine. (So don’t do that.)
 
 ---
 
@@ -24,8 +24,8 @@ Don’t worry. As long as the projects you deploy have no way to expose shell ac
 
 ### What that means:
 
-- If your project works locally, it will work with this tool (as long as the build tools and dependencies are installed)
-- Extremely easy to set up
+- If your project works locally, it will work with this tool (as long as the required build tools and dependencies are installed)
+- Very easy to set up
 - Private repos work without additional apps if you already have access
 
 ---
@@ -42,36 +42,65 @@ If that’s a problem, use something like Coolify.
 
 ## Setting up Vrote
 
-make sure you are seting this up on the server you want to have your projects deployed on.
+Make sure you’re setting this up on the server where you want your projects deployed.
 
-also make sure all tools you need like npm, python etc are installed
+Also ensure all required tools (like npm, Python, etc.) are installed.
 
-### installing vrote
+### Installing Vrote
 
-1. Install GO using their [binaries](https://go.dev/doc/install) or using your package manager (google the command for your distro, example for debain: `sudo apt install golang`)
-2. run `go install https://tangled.org/sillyrez.tngl.sh/vrote/`
+1. Install Go using their [binaries](https://go.dev/doc/install) or your package manager
+   (Google the command for your distro. Example for Debian: `sudo apt install golang`)
+2. Run:
 
-### setting up a config
+   ```bash
+   go install https://tangled.org/sillyrez.tngl.sh/vrote/
+   ```
 
-check out some of the [Config Examples](#config-examples), and either chose one of them or make your own
+---
 
-if you have no clue what you are doing then ask your ai agent to generate a deployment config using this schema `assets/projects.schema.json` (paste the schema in your prompt)
+### Setting up a config
 
-paste the config in `~/.vrote/projects.json` using `nano` or any similar tool
+Check out the [Config Examples](#config-examples) and either choose one or create your own.
 
-### runing Vrote
+If you have no idea what you’re doing, ask an AI to generate a deployment config using the schema `assets/projects.schema.json` (paste the schema into your prompt).
 
-run `vrote`... yea thats it
+Paste your config into:
 
-this will stop when you close the window/terminal so look have a look at turing it into a service:
-
-### setting vrote up as a service
-
-we will use systemd (linux systems will have this by default) as its the most popular (for non unix sytems have a look at google):
-
-paste the following
-
+```bash
+~/.vrote/projects.json
 ```
+
+Use `nano` or any editor you prefer.
+
+---
+
+### Running Vrote
+
+Run:
+
+```bash
+vrote
+```
+
+That’s it.
+
+Note: it will stop when you close the terminal. You may want to run it as a service.
+
+---
+
+### Setting Vrote up as a service
+
+We’ll use systemd (default on most Linux systems).
+
+Create:
+
+```bash
+/etc/systemd/system/vrote.service
+```
+
+Paste:
+
+```ini
 [Unit]
 Description=Run Vrote! The minimal project deployment tool.
 After=network.target
@@ -88,13 +117,15 @@ WorkingDirectory=/home/<USERNAME>
 WantedBy=multi-user.target
 ```
 
-in `/etc/systemd/system/vrote.service` or a similar tool (make sure you use sudo, eg: `sudo nano /etc/systemd/system/vrote.service`)
+Replace `<USERNAME>` with your actual user.
 
-make sure to replace every `<USERNAME>` with the user you want to run vrote in.
+If unsure, run:
 
-if you are not sure of the user, the simplest way would be to run it in your user (check it using `whoami`)
+```bash
+whoami
+```
 
-after that run the following
+Then run:
 
 ```bash
 sudo systemctl daemon-reexec
@@ -104,15 +135,35 @@ sudo systemctl enable vrote
 sudo systemctl start vrote
 ```
 
-check its working using `systemctl status vrote` or checking the links
+Check status:
 
-if you make changes to the project config file then run `sudo systemctl restart vrote`, it will take some time to start
+```bash
+systemctl status vrote
+```
 
-### debuging
+If you update your config:
 
-if it dosnt work first try restarting it using `sudo systemctl restart vrote`
+```bash
+sudo systemctl restart vrote
+```
 
-if still not working then run `journalctl -u vrote -n 100` and see whats wrong, if you dont know what it is then ask chatgpt/any ai and either fix your config or contact me.
+---
+
+### Debugging
+
+If it doesn’t work, restart it:
+
+```bash
+sudo systemctl restart vrote
+```
+
+Still broken?
+
+```bash
+journalctl -u vrote -n 100
+```
+
+Check the logs. If you don’t understand the issue, use an AI or fix your config.
 
 ---
 
