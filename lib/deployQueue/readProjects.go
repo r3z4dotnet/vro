@@ -8,6 +8,7 @@ import (
 )
 
 var projects []types.ProjectsStruct
+var projectsJson types.ProjectsJsonStruct
 
 func readProjects() {
 	file, err := os.ReadFile("~/.vrote/projects.json")
@@ -15,8 +16,10 @@ func readProjects() {
 		panic(err)
 	}
 
-	err = json.Unmarshal(file, &projects)
+	err = json.Unmarshal(file, &projectsJson)
 	if err != nil {
 		panic(err)
 	}
+
+	projects = projectsJson.Projects
 }

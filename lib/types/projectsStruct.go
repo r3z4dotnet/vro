@@ -1,5 +1,9 @@
 package types
 
+type ProjectsJsonStruct struct {
+	Projects []ProjectsStruct `json:"projects"`
+}
+
 type ProjectsStruct struct {
 	Name              string `json:"name"`
 	GitSource         string `json:"gitSource"`

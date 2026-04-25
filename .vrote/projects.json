@@ -1,17 +1,12 @@
-[
-  {
-    "name": "html page",
-    "gitSource": "https://github.com/RezThePerson/test-empty.git",
-    "installCommand": "",
-    "buildCommand": "",
-
-    "staticDeployment": true,
-
-    "buildOutputFolder": "build",
-    "port": 5012,
-
-    "deployCommand": "",
-
-    "autoDeployRegex": "*"
-  }
-]
+{
+  "$schema": "../assets/projects.schema.json",
+  "projects": [
+    {
+      "name": "html page",
+      "gitSource": "https://github.com/RezThePerson/test-empty.git",
+      "staticDeployment": true,
+      "buildOutputFolder": "build",
+      "port": 5012
+    }
+  ]
+}
