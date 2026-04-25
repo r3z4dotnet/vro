@@ -10,7 +10,7 @@
       "description": "Optional reference to the JSON schema file for editor support.",
       "examples": [
         "assets/projects.schema.json",
-        "http://tangled.org/sillyrez.tngl.sh/vrote/raw/main/assets/projects.schema.json"
+        "https://sillyrez.tngl.sh/vrote/assets/projects.schema.json"
       ]
     },
     "projects": {
@@ -90,6 +90,7 @@
         "allOf": [
           {
             "if": {
+              "required": ["staticDeployment"],
               "properties": {
                 "staticDeployment": { "const": true }
               }
@@ -101,6 +102,7 @@
           },
           {
             "if": {
+              "required": ["staticDeployment"],
               "properties": {
                 "staticDeployment": { "const": false }
               }
