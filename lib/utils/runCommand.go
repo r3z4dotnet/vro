@@ -1,7 +1,6 @@
 package utils
 
 import (
-	"bytes"
 	"fmt"
 	"os/exec"
 	"runtime"
@@ -9,6 +8,9 @@ import (
 
 func RunCommand(folder string, command string) (string, error) {
 	var cmd *exec.Cmd
+
+	fmt.Println(folder)
+	fmt.Println(command)
 
 	if runtime.GOOS == "windows" {
 		cmd = exec.Command("cmd", "/C", command)
@@ -18,15 +20,10 @@ func RunCommand(folder string, command string) (string, error) {
 
 	cmd.Dir = folder
 
-	var out bytes.Buffer
-	var stderr bytes.Buffer
-	cmd.Stdout = &out
-	cmd.Stderr = &stderr
-
-	err := cmd.Run()
+	output, err := cmd.CombinedOutput()
 	if err != nil {
-		return "", fmt.Errorf("error: %v, stderr: %s", err, stderr.String())
+		panic(err)
 	}
 
-	return out.String(), nil
+	return string(output), err
 }
