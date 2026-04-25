@@ -12,7 +12,7 @@ Most deployment tools are too complicated and overkill for the average ~~b2b ai 
 
 This tool is intentionally **not secure**. It does not perform any sandboxing on deployments.
 
-Don’t worry—if your projects don’t expose shell access, you’ll be fine. (So don’t do that.)
+Don’t worry. as long as your projects don’t expose shell access, you’ll be fine. (So don’t do that.)
 
 ---
 
@@ -52,9 +52,9 @@ Also ensure all required tools (like npm, Python, etc.) are installed.
    (Google the command for your distro. Example for Debian: `sudo apt install golang`)
 2. Run:
 
-   ```bash
-   go install https://tangled.org/sillyrez.tngl.sh/vrote/
-   ```
+```bash
+go install tangled.org/sillyrez.tngl.sh/vrote@latest
+```
 
 ---
 
@@ -176,12 +176,12 @@ Check the logs. If you don’t understand the issue, use an AI or fix your confi
   "$schema": "https://sillyrez.tngl.sh/vrote/assets/projects.schema.json",
   "projects": [
     {
-      "name": "tempelate astro frontend",
-      "gitSource": "https://github.com/chrismwilliams/astro-theme-cactus.git",
+      "name": "tempelate svelte frontend",
+      "gitSource": "https://github.com/sveltejs/kit-template-default.git",
       "installCommand": "npm install",
       "buildCommand": "npm run build",
       "staticDeployment": true,
-      "buildOutputFolder": "dist",
+      "buildOutputFolder": "static",
       "port": 4173,
       "autoDeployRegex": ".*"
     }

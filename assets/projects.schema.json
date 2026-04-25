@@ -19,7 +19,12 @@
       "items": {
         "type": "object",
         "description": "A single project deployment definition used by Vrote.",
-        "required": ["name", "gitSource", "staticDeployment"],
+        "required": [
+          "name",
+          "gitSource",
+          "staticDeployment",
+          "autoDeployRegex"
+        ],
         "properties": {
           "name": {
             "type": "string",
