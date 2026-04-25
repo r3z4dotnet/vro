@@ -36,7 +36,7 @@ func ReDeploy(folder int, project types.ProjectsStruct) {
 		}
 
 		if matched {
-			go Deploy(folder, project)
+			go Deploy(folder, project, false)
 		}
 	}
 }

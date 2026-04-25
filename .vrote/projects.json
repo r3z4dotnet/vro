@@ -1,11 +1,13 @@
 {
-  "$schema": "../assets/projects.schema.json",
+  "$schema": "https://sillyrez.tngl.sh/vrote/assets/projects.schema.json",
   "projects": [
     {
-      "name": "d",
+      "name": "html page",
       "gitSource": "https://github.com/RezThePerson/test-empty.git",
       "buildOutputFolder": "dist",
-      "staticDeployment": true
+      "staticDeployment": true,
+      "port": 3000,
+      "deployCommand": "d"
     }
   ]
 }

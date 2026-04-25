@@ -10,7 +10,7 @@ func DeployQueue() {
 	readProjects()
 
 	for folder, project := range projects {
-		go deploy.Deploy(folder, project)
+		go deploy.Deploy(folder, project, true)
 	}
 
 	ticker := time.NewTicker(30 * time.Second)

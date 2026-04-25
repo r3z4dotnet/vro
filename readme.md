@@ -8,15 +8,20 @@ note: this is not ment to be secure... there is no use of docker or such contain
 
 example:
 
-`[
-  {
-    "name": "frontend",
-    "gitSource": "https://github.com/user/site.git",
-    "installCommand": "npm install",
-    "buildCommand": "npm run build",
-    "staticDeployment": true,
-    "buildOutputFolder": "dist",
-    "port": 4173,
-    "autoDeployRegex": ".*"
-  }
-]`
+```json
+{
+  "$schema": "https://sillyrez.tngl.sh/vrote/assets/projects.schema.json",
+  "projects": [
+    {
+      "name": "frontend",
+      "gitSource": "https://github.com/user/site.git",
+      "installCommand": "npm install",
+      "buildCommand": "npm run build",
+      "staticDeployment": true,
+      "buildOutputFolder": "dist",
+      "port": 4173,
+      "autoDeployRegex": ".*"
+    }
+  ]
+}
+```

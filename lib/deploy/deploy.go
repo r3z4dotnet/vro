@@ -7,18 +7,20 @@ import (
 	"tangled.org/sillyrez.tngl.sh/vrote/lib/utils"
 )
 
-func Deploy(folder int, project types.ProjectsStruct) {
-	gitPull(folder, project.GitSource)
+func Deploy(folder int, project types.ProjectsStruct, onlyDeploy bool) {
+	if !onlyDeploy {
+		gitPull(folder, project.GitSource)
 
-	utils.RunCommand(
-		fmt.Sprintf("~/.vrote/projects/%d", folder),
-		project.InstallCommand,
-	)
+		utils.RunCommand(
+			fmt.Sprintf("~/.vrote/projects/%d", folder),
+			project.InstallCommand,
+		)
 
-	utils.RunCommand(
-		fmt.Sprintf("~/.vrote/projects/%d", folder),
-		project.BuildCommand,
-	)
+		utils.RunCommand(
+			fmt.Sprintf("~/.vrote/projects/%d", folder),
+			project.BuildCommand,
+		)
+	}
 
 	if project.StaticDeployment {
 		staticServe(folder, project.BuildOutputFolder, project.Port)
@@ -28,5 +30,4 @@ func Deploy(folder int, project types.ProjectsStruct) {
 			project.DeployCommand,
 		)
 	}
-
 }
