@@ -176,8 +176,8 @@ Check the logs. If you don’t understand the issue, use an AI or fix your confi
   "$schema": "https://sillyrez.tngl.sh/vrote/assets/projects.schema.json",
   "projects": [
     {
-      "name": "frontend",
-      "gitSource": "https://github.com/user/site.git",
+      "name": "tempelate astro frontend",
+      "gitSource": "https://github.com/chrismwilliams/astro-theme-cactus.git",
       "installCommand": "npm install",
       "buildCommand": "npm run build",
       "staticDeployment": true,

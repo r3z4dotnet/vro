@@ -1,7 +1,8 @@
 package deploy
 
 import (
-	"fmt"
+	"path/filepath"
+	"strconv"
 
 	"tangled.org/sillyrez.tngl.sh/vrote/lib/types"
 	"tangled.org/sillyrez.tngl.sh/vrote/lib/utils"
@@ -12,12 +13,12 @@ func Deploy(folder int, project types.ProjectsStruct, onlyDeploy bool) {
 		gitPull(folder, project.GitSource)
 
 		utils.RunCommand(
-			fmt.Sprintf("~/.vrote/projects/%d", folder),
+			filepath.Join(utils.HomeDir, ".vrote", "projects", strconv.Itoa(folder)),
 			project.InstallCommand,
 		)
 
 		utils.RunCommand(
-			fmt.Sprintf("~/.vrote/projects/%d", folder),
+			filepath.Join(utils.HomeDir, ".vrote", "projects", strconv.Itoa(folder)),
 			project.BuildCommand,
 		)
 	}
@@ -26,7 +27,7 @@ func Deploy(folder int, project types.ProjectsStruct, onlyDeploy bool) {
 		staticServe(folder, project.BuildOutputFolder, project.Port)
 	} else {
 		utils.RunCommand(
-			fmt.Sprintf("~/.vrote/projects/%d", folder),
+			filepath.Join(utils.HomeDir, ".vrote", "projects", strconv.Itoa(folder)),
 			project.DeployCommand,
 		)
 	}
