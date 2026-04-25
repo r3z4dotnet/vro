@@ -66,7 +66,7 @@ If you have no idea what you’re doing, ask an AI to generate a deployment conf
 
 Paste your config into:
 
-```bash
+```
 ~/.vrote/projects.json
 ```
 
