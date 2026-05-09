@@ -1,7 +1,7 @@
 package main
 
 import (
-	"tangled.org/sillyrez.tngl.sh/vrote/packages/log"
+	"tangled.org/sillyrez.tngl.sh/vrote/modules/log"
 )
 
 func main() {
