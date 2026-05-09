@@ -1,1 +1,3 @@
-# Vrote v1 
+# Vrote v2
+
+note: https://beta.sqliteviewer.app/
