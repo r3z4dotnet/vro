@@ -1,4 +1,4 @@
-# Vrote v1
+# Vrote v1 
 
 [Where Vrote outshines](#where-vrote-outshines) • [Where Vrote lacks](#where-vrote-lacks) • [Setting up Vrote](#setting-up-vrote) • [Config Examples](#config-examples)
 
