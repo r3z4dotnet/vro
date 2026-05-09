@@ -5,7 +5,5 @@ import (
 )
 
 func main() {
-	log.Log("hi")
-
-	log.Fatal("hmm")
+	log.Log("Hello World!")
 }
