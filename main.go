@@ -1,9 +1,11 @@
 package main
 
 import (
-	"tangled.org/sillyrez.tngl.sh/vrote/packages/db"
+	"tangled.org/sillyrez.tngl.sh/vrote/packages/log"
 )
 
 func main() {
-	db.LoadDataBase()
+	log.Log("hi")
+
+	log.Fatal("hmm")
 }
