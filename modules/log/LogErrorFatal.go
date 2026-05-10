@@ -3,7 +3,7 @@ package log
 import (
 	"os"
 
-	"tangled.org/sillyrez.tngl.sh/vrote/helpers/log_helper"
+	"tangled.org/sillyrez.tngl.sh/vrote/modules/log/log_helper"
 )
 
 func Log(logText string) {
