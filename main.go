@@ -6,7 +6,11 @@ import (
 )
 
 func main() {
-	log.Log("Hello World!")
+	log.Log("乁( •_•)ㄏ Hello World!")
 
 	db.LoadDB()
+
+	// cycle.InitCycle()
+
+	// api.ExposeAPI()
 }
