@@ -3,7 +3,7 @@ package cycle
 import (
 	"time"
 
-	projectCycle_helpers "tangled.org/sillyrez.tngl.sh/vrote/modules/projectCycle/helpers"
+	projectCycle_helpers "tangled.org/sillyrez.tngl.sh/vrote/internal/projectCycle/helpers"
 )
 
 func InitCycle() {

@@ -5,7 +5,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"tangled.org/sillyrez.tngl.sh/vrote/modules/log"
+	log "tangled.org/sillyrez.tngl.sh/vrote/pkg/sml"
 )
 
 var DB *sql.DB

@@ -1,6 +1,6 @@
 package projectCycle_helpers
 
-import "tangled.org/sillyrez.tngl.sh/vrote/modules/db"
+import "tangled.org/sillyrez.tngl.sh/vrote/internal/db"
 
 func TotalProjects() int {
 	var count int

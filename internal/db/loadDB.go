@@ -1,8 +1,8 @@
 package db
 
 import (
-	"tangled.org/sillyrez.tngl.sh/vrote/modules/db/db_helpers"
-	"tangled.org/sillyrez.tngl.sh/vrote/modules/log"
+	"tangled.org/sillyrez.tngl.sh/vrote/internal/db/db_helpers"
+	log "tangled.org/sillyrez.tngl.sh/vrote/pkg/sml"
 )
 
 func LoadDB() {
