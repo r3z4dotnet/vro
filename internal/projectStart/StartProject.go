@@ -1,5 +1,0 @@
-package projectstart
-
-func StartProject() {
-	
-}
