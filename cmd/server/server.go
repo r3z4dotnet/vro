@@ -1,15 +1,11 @@
 package main
 
 import (
-	"log/slog"
-
 	"tangled.org/sillyrez.tngl.sh/vrote/internal/db"
+	"tangled.org/sillyrez.tngl.sh/vrote/internal/rounds"
 )
 
 func main() {
-
-	slog.Info("hi")
-	db.IntiDB()
-
-	slog.Info("hi")
+	db.Open()
+	rounds.Start()
 }
