@@ -4,17 +4,18 @@ import (
 	"log/slog"
 
 	"tangled.org/sillyrez.tngl.sh/vrote/internal/db"
+	"tangled.org/sillyrez.tngl.sh/vrote/internal/git"
 )
 
 type deploymentsType struct {
 	id                   int
 	name                 string
 	gitRepoSSHLink       string
+	gitBranch            string
 	privateRepoDeployKey string
-	lastGitSHA           string
 }
 
-func round(initial bool) {
+func round() {
 	deployments, err := db.DB.Query("SELECT * FROM projects")
 	if err != nil {
 		slog.Error("DB Reading Failed", "err", err)
@@ -24,9 +25,9 @@ func round(initial bool) {
 	for deployments.Next() {
 		var deployment deploymentsType
 
-		deployments.Scan(&deployment.id, &deployment.name, &deployment.gitRepoSSHLink, &deployment.privateRepoDeployKey, &deployment.lastGitSHA)
+		deployments.Scan(&deployment.id, &deployment.name, &deployment.gitRepoSSHLink, &deployment.gitBranch, &deployment.privateRepoDeployKey)
 
-		if initial {
+		if git.CheckSHA(deployment.gitRepoSSHLink, deployment.gitBranch, deployment.privateRepoDeployKey) == deployment.privateRepoDeployKey {
 
 		}
 
