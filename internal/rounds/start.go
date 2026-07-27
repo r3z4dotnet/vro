@@ -2,15 +2,22 @@
 package rounds
 
 import (
+	"log/slog"
 	"time"
 )
 
-// Starts the cycle of deployment rounds
+// Starts the ticking of deployment rounds
 func Start() {
-	round()
+	err := round()
+	if err != nil {
+		slog.Error("Failed deployment round tick", "err", err)
+	}
 
 	roundTicker := time.NewTicker(15 * time.Second)
 	for range roundTicker.C {
-		round()
+		err := round()
+		if err != nil {
+			slog.Error("Failed deployment round tick", "err", err)
+		}
 	}
 }

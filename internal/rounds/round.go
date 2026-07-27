@@ -4,37 +4,45 @@ import (
 	"log/slog"
 
 	"tangled.org/sillyrez.tngl.sh/vrote/internal/db"
-	"tangled.org/sillyrez.tngl.sh/vrote/internal/git"
+	"tangled.org/sillyrez.tngl.sh/vrote/internal/deploy"
 )
 
-type deploymentsType struct {
-	id                   int
-	name                 string
-	gitRepoSSHLink       string
-	gitBranch            string
-	privateRepoDeployKey string
-}
-
-func round() {
-	deployments, err := db.DB.Query("SELECT * FROM projects")
+// Single tick of the round of deployments
+func round() error {
+	// Get deployments list from DB
+	deploymentsList, err := db.DB.Query("SELECT * FROM projects")
 	if err != nil {
-		slog.Error("DB Reading Failed", "err", err)
+		return err
 	}
-	defer deployments.Close()
+	defer deploymentsList.Close()
 
-	for deployments.Next() {
-		var deployment deploymentsType
-
-		deployments.Scan(&deployment.id, &deployment.name, &deployment.gitRepoSSHLink, &deployment.gitBranch, &deployment.privateRepoDeployKey)
-
-		if git.CheckSHA(deployment.gitRepoSSHLink, deployment.gitBranch, deployment.privateRepoDeployKey) == deployment.privateRepoDeployKey {
-
+	// Run through the list, get the deployment info and then sends it to be processed
+	for deploymentsList.Next() {
+		var deploymentInfo db.DeploymentInfoStruct
+		err := deploymentsList.Scan(
+			&deploymentInfo.ID,
+			&deploymentInfo.Name,
+			&deploymentInfo.GitRepoSSHLink,
+			&deploymentInfo.GitBranch,
+			&deploymentInfo.PrivateRepoDeployKey,
+		)
+		if err != nil {
+			slog.Error("Failed to scan deployment info", "err", err)
+			continue
 		}
 
+		go func() {
+			err := deploy.Process(deploymentInfo)
+			if err != nil {
+				slog.Error("Deployment processing failed", "deployment", deploymentInfo.ID, "err", err)
+			}
+		}()
 	}
 
-	if deployments.Err() != nil {
-		slog.Error("Something went wrong while reading rows", "err", err)
+	// Check if there were any errors during the reading of the list
+	if deploymentsList.Err() != nil {
+		return err
 	}
+	return nil
 
 }
