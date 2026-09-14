@@ -20,7 +20,7 @@ func main() {
 	}
 
 	// Starting Web Server
-	slog.Info("Starting Deployment Rounds")
+	slog.Info("Starting Web Server")
 
 	// Starting Deployment Rounds
 	slog.Info("Starting Deployment Rounds")
