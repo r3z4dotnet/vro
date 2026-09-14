@@ -7,4 +7,6 @@ type DeploymentInfoStruct struct {
 	GitRepoSSHLink       string
 	GitBranch            string
 	PrivateRepoDeployKey string
+	LastSHA              string
+	ContainerID          string
 }

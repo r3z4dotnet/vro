@@ -19,6 +19,13 @@ func main() {
 		os.Exit(1)
 	}
 
+	// Initialise tables
+	slog.Info("Initialising DB schema")
+	if err := db.Init(); err != nil {
+		slog.Error("Failed to initialise DB schema", "err", err)
+		os.Exit(1)
+	}
+
 	// Starting Web Server
 	slog.Info("Starting Web Server")
 
@@ -26,3 +33,4 @@ func main() {
 	slog.Info("Starting Deployment Rounds")
 	rounds.Start()
 }
+
