@@ -1,8 +1,49 @@
-# Vrote
+# vrote
 
-## hi also
+A jank deployment tool for when you are too lazy to set up coolify but also dont want to maunualy redeploy everytime you ship.
 
-hi mom
+## How to use
 
-## hi test
+you must have
 
+- Go
+- Docker (CLI must be on `$PATH`)
+
+install 
+
+```sh
+go install tangled.org/sillyrez.tngl.sh/vrote/cmd/server@latest
+go install tangled.org/sillyrez.tngl.sh/vrote/cmd/cli@latest
+```
+
+## Running the server
+
+```sh
+nohup server &
+```
+
+### Using the Server
+
+NOTE: Your repository must have a Dockerfile
+
+**Add Public HTTPS repo:**
+```sh
+./vrote-cli add https://github.com/you/my-app
+```
+
+**Add Private repo via SSH deploy key:**
+```sh
+./vrote-cli add -key ~/.ssh/deploy_key git@github.com:you/private-app.git
+```
+
+### List projects
+
+```sh
+./vrote-cli list
+```
+
+### Remove a project
+
+```sh
+./vrote-cli remove 1
+```
