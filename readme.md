@@ -16,7 +16,7 @@ go install tangled.org/sillyrez.tngl.sh/vrote/cmd/vrote-server@latest
 go install tangled.org/sillyrez.tngl.sh/vrote/cmd/vrote-cli@latest
 ```
 
-## Running the server
+## Setting up vrote
 
 ```sh
 nohup vrote-server &
